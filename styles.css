@@ -7,11 +7,16 @@
 
 .colunas-fixas .markdown-reading-view .markdown-preview-view {
   container-type: size;
-  padding-block: var(--colunas-margem);
+  /* --colunas-fixas-fim (medido pelo plugin) completa a última página */
+  padding-top: var(--colunas-margem);
+  padding-bottom: calc(var(--colunas-margem) + var(--colunas-fixas-fim, 0px));
 }
 
 .colunas-fixas .markdown-reading-view .markdown-preview-sizer {
-  --colunas-altura: calc(100cqh - 2 * var(--colunas-margem));
+  /* --colunas-fixas-pagina é a altura do painel medida pelo plugin; 100cqh
+     seria a caixa de conteúdo, já descontado o padding, e as telas sairiam
+     um pouco menores que o painel */
+  --colunas-altura: calc(var(--colunas-fixas-pagina, 100cqh) - 2 * var(--colunas-margem));
   column-count: var(--colunas-fixas-quantidade, 2);
   column-gap: var(--colunas-fixas-espaco, 3rem);
   column-height: var(--colunas-altura);
@@ -19,6 +24,9 @@
   /* com esse espaçamento, cada tela começa exatamente uma altura de painel abaixo da anterior */
   row-gap: calc(2 * var(--colunas-margem));
   max-width: none !important;
+  /* nada antes da primeira coluna: o começo da nota é a primeira página */
+  margin-block: 0 !important;
+  padding-block: 0 !important;
   /* o Obsidian soma alturas de trechos medidas como se fossem uma coluna só,
      o que gera espaço vazio no fim; como o plugin desenha a nota inteira, não é preciso */
   min-height: 0 !important;
@@ -42,6 +50,6 @@
 
 /* figura maior que a coluna seria cortada */
 .colunas-fixas .markdown-reading-view img {
-  max-height: calc(100cqh - 2 * var(--colunas-margem));
+  max-height: var(--colunas-altura);
   object-fit: contain;
 }

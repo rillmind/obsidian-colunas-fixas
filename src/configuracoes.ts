@@ -7,6 +7,8 @@ export interface Configuracoes {
 	// em rem
 	espaco: number;
 	margem: number;
+	// trava a rolagem nas páginas
+	paginas: boolean;
 }
 
 export const PADRAO: Configuracoes = {
@@ -14,6 +16,7 @@ export const PADRAO: Configuracoes = {
 	colunas: 2,
 	espaco: 3,
 	margem: 2,
+	paginas: true,
 };
 
 export class AbaConfiguracoes extends PluginSettingTab {
@@ -31,6 +34,14 @@ export class AbaConfiguracoes extends PluginSettingTab {
 			.setDesc('Lay out reading view in columns. Also available as a command.')
 			.addToggle((t) => t.setValue(c.ativo).onChange(async (v) => {
 				await this.plugin.definirAtivo(v);
+			}));
+
+		new Setting(containerEl)
+			.setName('Lock to pages')
+			.setDesc('Scroll one screen of columns at a time (mouse wheel, touch, arrow keys, page up/down, space). The j and k keys move between pages either way.')
+			.addToggle((t) => t.setValue(c.paginas).onChange(async (v) => {
+				c.paginas = v;
+				await this.plugin.salvar();
 			}));
 
 		new Setting(containerEl)

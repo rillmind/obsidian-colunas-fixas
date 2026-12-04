@@ -1,5 +1,6 @@
 import { Notice, Plugin } from 'obsidian';
 import { AbaConfiguracoes, Configuracoes, PADRAO } from './configuracoes';
+import { Paginador } from './paginas';
 import { renderizarTudo, restaurar } from './renderizador';
 
 // column-height/column-wrap chegaram no Chromium 145; o Electron vem do
@@ -8,6 +9,7 @@ const CLASSE = 'colunas-fixas';
 
 export default class ColunasFixas extends Plugin {
 	configuracoes: Configuracoes = { ...PADRAO };
+	private paginador = new Paginador();
 
 	async onload() {
 		if (!CSS.supports('column-wrap', 'wrap')) {
@@ -27,8 +29,13 @@ export default class ColunasFixas extends Plugin {
 		this.register(() => this.desligar());
 		this.app.workspace.onLayoutReady(() => this.aplicar());
 		this.registerEvent(this.app.workspace.on('layout-change', () => {
-			if (this.configuracoes.ativo) renderizarTudo(this.app.workspace);
+			if (!this.configuracoes.ativo) return;
+			renderizarTudo(this.app.workspace);
+			this.paginador.sincronizar(this.app.workspace);
 		}));
+		this.registerDomEvent(document, 'keydown', (e) => {
+			if (this.configuracoes.ativo) this.paginador.teclado(e, this.app.workspace);
+		});
 	}
 
 	async definirAtivo(ativo: boolean) {
@@ -54,6 +61,8 @@ export default class ColunasFixas extends Plugin {
 		});
 		document.body.addClass(CLASSE);
 		renderizarTudo(this.app.workspace);
+		this.paginador.travar = c.paginas;
+		this.paginador.sincronizar(this.app.workspace);
 	}
 
 	private desligar() {
@@ -64,5 +73,6 @@ export default class ColunasFixas extends Plugin {
 			'--colunas-fixas-margem': '',
 		});
 		restaurar(this.app.workspace);
+		this.paginador.desligar();
 	}
 }

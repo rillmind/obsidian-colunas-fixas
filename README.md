@@ -8,8 +8,10 @@ Read long notes like a book: reading view is laid out in columns as tall as the 
 
 - Screen-height columns in reading view (live preview and source mode are not affected).
 - The layout stays put while you scroll (see [How it works](#how-it-works)).
+- The note becomes a sequence of pages, each exactly one screen of columns, starting at the top of the note. Scrolling is locked to pages: the mouse wheel, touch swipes, arrow keys, Page Up/Page Down and space move one page at a time, and dragging the scrollbar or following a link lands on a whole page.
+- Vim-style navigation: <kbd>j</kbd> goes to the next page and <kbd>k</kbd> to the previous one.
 - Headings are kept with the paragraph that follows them; images, code blocks and tables are never split between columns, and images taller than a column are scaled down to fit.
-- **Settings → Colunas fixas**: number of columns (1–4), column gap and vertical margin.
+- **Settings → Colunas fixas**: lock to pages (j and k keep working when it is off), number of columns (1–4), column gap and vertical margin.
 - Command **Colunas fixas: Toggle columns in reading view**, to switch the layout on and off without disabling the plugin.
 
 ## Requirements
