@@ -6,17 +6,23 @@
 }
 
 .colunas-fixas .markdown-reading-view .markdown-preview-view {
-  container-type: size;
-  /* --colunas-fixas-fim (medido pelo plugin) completa a última página */
-  padding-top: var(--colunas-margem);
-  padding-bottom: calc(var(--colunas-margem) + var(--colunas-fixas-fim, 0px));
+  position: relative;
+  /* durante um redimensionamento o layout antigo fica na tela e pode ser
+     mais largo que o painel */
+  overflow-x: hidden;
+  /* --colunas-fixas-fim (medido pelo plugin) completa a última página;
+     !important porque o tema do celular troca o padding de cima */
+  padding-top: var(--colunas-margem) !important;
+  padding-bottom: calc(var(--colunas-margem) + var(--colunas-fixas-fim, 0px)) !important;
 }
 
 .colunas-fixas .markdown-reading-view .markdown-preview-sizer {
-  /* --colunas-fixas-pagina é a altura do painel medida pelo plugin; 100cqh
-     seria a caixa de conteúdo, já descontado o padding, e as telas sairiam
-     um pouco menores que o painel */
-  --colunas-altura: calc(var(--colunas-fixas-pagina, 100cqh) - 2 * var(--colunas-margem));
+  /* --colunas-fixas-pagina e --colunas-fixas-largura são a altura e a
+     largura do painel medidas pelo plugin, em px. Como não acompanham o
+     painel sozinhas, redimensionar a janela não remonta a nota a cada quadro:
+     o plugin atualiza as duas quando o tamanho para de mudar. */
+  --colunas-altura: calc(var(--colunas-fixas-pagina, 100vh) - 2 * var(--colunas-margem));
+  width: var(--colunas-fixas-largura, auto);
   column-count: var(--colunas-fixas-quantidade, 2);
   column-gap: var(--colunas-fixas-espaco, 3rem);
   column-height: var(--colunas-altura);
@@ -77,4 +83,29 @@
 
 .colunas-fixas .markdown-reading-view .list-bullet {
   display: none;
+}
+
+/* número de cada página, centralizado na margem de baixo */
+.colunas-fixas .markdown-reading-view .colunas-fixas-numeros {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.colunas-fixas-sem-numeros .markdown-reading-view .colunas-fixas-numeros {
+  display: none;
+}
+
+.colunas-fixas .markdown-reading-view .colunas-fixas-numero {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--colunas-fixas-topo) - var(--colunas-margem));
+  height: var(--colunas-margem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
 }

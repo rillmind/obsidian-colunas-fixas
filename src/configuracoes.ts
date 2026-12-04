@@ -1,5 +1,6 @@
 import { App, PluginSettingTab, Setting } from 'obsidian';
 import type ColunasFixas from './main';
+import type { Posicao } from './paginas';
 
 export interface Configuracoes {
 	ativo: boolean;
@@ -9,6 +10,9 @@ export interface Configuracoes {
 	margem: number;
 	// trava a rolagem nas páginas
 	paginas: boolean;
+	numeros: boolean;
+	// última página lida de cada arquivo, pelo caminho
+	posicoes: Record<string, Posicao>;
 }
 
 export const PADRAO: Configuracoes = {
@@ -17,6 +21,8 @@ export const PADRAO: Configuracoes = {
 	espaco: 3,
 	margem: 2,
 	paginas: true,
+	numeros: true,
+	posicoes: {},
 };
 
 export class AbaConfiguracoes extends PluginSettingTab {
@@ -41,6 +47,14 @@ export class AbaConfiguracoes extends PluginSettingTab {
 			.setDesc('Scroll one screen of columns at a time (mouse wheel, touch, arrow keys, page up/down, space). The j and k keys move between pages either way.')
 			.addToggle((t) => t.setValue(c.paginas).onChange(async (v) => {
 				c.paginas = v;
+				await this.plugin.salvar();
+			}));
+
+		new Setting(containerEl)
+			.setName('Show page numbers')
+			.setDesc('Number each page in its bottom margin. The status bar shows the current page; click it to jump to another page.')
+			.addToggle((t) => t.setValue(c.numeros).onChange(async (v) => {
+				c.numeros = v;
 				await this.plugin.salvar();
 			}));
 

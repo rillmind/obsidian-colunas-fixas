@@ -10,8 +10,11 @@ Read long notes like a book: reading view is laid out in columns as tall as the 
 - The layout stays put while you scroll (see [How it works](#how-it-works)).
 - The note becomes a sequence of pages, each exactly one screen of columns, starting at the top of the note. Scrolling is locked to pages: the mouse wheel, touch swipes, arrow keys, Page Up/Page Down and space move one page at a time, and dragging the scrollbar or following a link lands on a whole page.
 - Vim-style navigation: <kbd>j</kbd> goes to the next page and <kbd>k</kbd> to the previous one.
-- Headings are kept with the paragraph that follows them; images, code blocks and tables are never split between columns, and images taller than a column are scaled down to fit.
-- **Settings → Colunas fixas**: lock to pages (j and k keep working when it is off), number of columns (1–4), column gap and vertical margin.
+- Page numbers in the bottom margin of each page, and the current page in the status bar ("Page 3 / 12"). Click it, or run **Colunas fixas: Go to page…**, to jump to a page by number.
+- The last page read in each file is remembered and reopened next time, even if the window size or the number of columns changed in between (the plugin goes back to the same passage of text).
+- Resizing the window or a pane does not reflow the note on every frame: the current layout stays on screen while you resize, and the note is laid out once, at the same passage, when the size stops changing.
+- Bullet lists keep their bullets in every column. Headings are kept with the paragraph that follows them; images, code blocks and tables are never split between columns, and images taller than a column are scaled down to fit.
+- **Settings → Colunas fixas**: lock to pages (j and k keep working when it is off), page numbers, number of columns (1–4), column gap and vertical margin.
 - Command **Colunas fixas: Toggle columns in reading view**, to switch the layout on and off without disabling the plugin.
 
 ## Requirements
