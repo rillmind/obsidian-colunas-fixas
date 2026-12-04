@@ -53,3 +53,28 @@
   max-height: var(--colunas-altura);
   object-fit: contain;
 }
+
+/* As listas não ordenadas do Obsidian desenham o marcador com um elemento
+   flutuante e um pseudo-elemento absoluto, que o navegador posiciona errado
+   na primeira coluna de cada tela (o marcador some e aparece um quadradinho
+   no canto). O marcador nativo, como o das listas ordenadas, não tem esse
+   problema. */
+.colunas-fixas .markdown-reading-view ul.has-list-bullet {
+  list-style-type: disc;
+}
+
+.colunas-fixas .markdown-reading-view ul.has-list-bullet ul.has-list-bullet {
+  list-style-type: circle;
+}
+
+.colunas-fixas .markdown-reading-view ul.has-list-bullet ul.has-list-bullet ul.has-list-bullet {
+  list-style-type: square;
+}
+
+.colunas-fixas .markdown-reading-view ul.has-list-bullet > li::marker {
+  color: var(--list-marker-color);
+}
+
+.colunas-fixas .markdown-reading-view .list-bullet {
+  display: none;
+}
