@@ -14,7 +14,7 @@ Read long notes like a book: reading view is laid out in columns as tall as the 
 - The last page read in each file is remembered and reopened next time, even if the window size or the number of columns changed in between (the plugin goes back to the same passage of text).
 - Resizing the window or a pane does not reflow the note on every frame: the current layout stays on screen while you resize, and the note is laid out once, at the same passage, when the size stops changing.
 - Bullet lists keep their bullets in every column. Headings are kept with the paragraph that follows them; images, code blocks and tables are never split between columns, and images taller than a column are scaled down to fit.
-- **Settings → Colunas fixas**: lock to pages (j and k keep working when it is off), page numbers, number of columns (1–4), column gap and vertical margin.
+- **Settings → Colunas fixas**: lock to pages (j and k keep working when it is off), page numbers, column layout (a fixed number of columns, 1–6, or a fixed column width, so the number of columns follows the pane width), column gap and vertical margin.
 - Command **Colunas fixas: Toggle columns in reading view**, to switch the layout on and off without disabling the plugin.
 
 ## Requirements

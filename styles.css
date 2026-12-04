@@ -23,7 +23,9 @@
      o plugin atualiza as duas quando o tamanho para de mudar. */
   --colunas-altura: calc(var(--colunas-fixas-pagina, 100vh) - 2 * var(--colunas-margem));
   width: var(--colunas-fixas-largura, auto);
+  /* um dos dois é auto, conforme o modo escolhido nas configurações */
   column-count: var(--colunas-fixas-quantidade, 2);
+  column-width: var(--colunas-fixas-largura-coluna, auto);
   column-gap: var(--colunas-fixas-espaco, 3rem);
   column-height: var(--colunas-altura);
   column-wrap: wrap;

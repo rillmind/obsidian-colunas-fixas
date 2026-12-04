@@ -132,10 +132,11 @@ export default class ColunasFixas extends Plugin implements Armazem {
 		}
 		const c = this.configuracoes;
 		this.paginador.guardarPosicoes();
-		this.paginador.estilo = `${c.colunas}|${c.espaco}|${c.margem}`;
+		this.paginador.estilo = `${c.modo}|${c.colunas}|${c.largura}|${c.espaco}|${c.margem}`;
 		this.paginador.travar = c.paginas;
 		document.body.setCssProps({
-			'--colunas-fixas-quantidade': String(c.colunas),
+			'--colunas-fixas-quantidade': c.modo === 'quantidade' ? String(c.colunas) : 'auto',
+			'--colunas-fixas-largura-coluna': c.modo === 'largura' ? `${c.largura}rem` : 'auto',
 			'--colunas-fixas-espaco': `${c.espaco}rem`,
 			'--colunas-fixas-margem': `${c.margem}rem`,
 		});
@@ -150,6 +151,7 @@ export default class ColunasFixas extends Plugin implements Armazem {
 		document.body.removeClass(CLASSE, CLASSE_SEM_NUMEROS);
 		document.body.setCssProps({
 			'--colunas-fixas-quantidade': '',
+			'--colunas-fixas-largura-coluna': '',
 			'--colunas-fixas-espaco': '',
 			'--colunas-fixas-margem': '',
 		});
