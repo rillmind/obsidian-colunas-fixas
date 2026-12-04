@@ -1,7 +1,7 @@
 {
 	"id": "colunas-fixas",
 	"name": "Colunas fixas",
-	"version": "1.1.0",
+	"version": "1.2.0",
 	"minAppVersion": "1.0.0",
 	"description": "Lay out reading view in screen-height columns that stay put while you scroll.",
 	"author": "Raul Holanda Lopes",
